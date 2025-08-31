@@ -22,7 +22,7 @@ app.post('/api/summarize', async (req, res) => {
     const prompt = `Summarize the following content in a ${style} style. Keep it clear and useful.\n\nCONTENT:\n${text}`
 
     const output = await replicate.run(
-      'meta/meta-llama-3.1-8b-instruct',
+      'ibm-granite/granite-3.3-8b-instruct',
       { input: { prompt, max_tokens: 512, temperature: 0.3 } }
     )
 
@@ -45,7 +45,7 @@ app.post('/api/chat', async (req, res) => {
     const prompt = `${system}\n\nQUESTION: ${question}`
 
     const output = await replicate.run(
-      'meta/meta-llama-3.1-8b-instruct',
+      'ibm-granite/granite-3.3-8b-instruct',
       { input: { prompt, max_tokens: 512, temperature: 0.4 } }
     )
 
@@ -65,7 +65,7 @@ app.post('/api/code/explain', async (req, res) => {
     const prompt = `Explain clearly and concisely what the following code does and any potential issues or improvements.\n\nCODE:\n${code}`
 
     const output = await replicate.run(
-      'meta/meta-llama-3.1-8b-instruct',
+      'ibm-granite/granite-3.3-8b-instruct',
       { input: { prompt, max_tokens: 512, temperature: 0.2 } }
     )
 
