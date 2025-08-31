@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI - Intelligent Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .floating-circle-1 {
+            position: absolute;
+            top: 80px;
+            left: 80px;
+            width: 288px;
+            height: 288px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-circle-2 {
+            position: absolute;
+            bottom: 80px;
+            right: 80px;
+            width: 384px;
+            height: 384px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            animation-delay: -3s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header {
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            margin-bottom: 32px;
+            padding: 24px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-icon svg {
+            width: 32px;
+            height: 32px;
+            color: white;
+        }
+        
+        .logo-text {
+            font-size: 30px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-subtitle {
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .user-button {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            padding: 12px 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-button:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateY(-1px);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .main-content {
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+        
+        .tab-nav {
+            border-bottom: 1px solid rgba(229, 231, 235, 0.2);
+            display: flex;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 24px 32px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            color: #6b7280;
+        }
+        
+        .tab-button:hover {
+            background: rgba(249, 250, 251, 0.5);
+        }
+        
+        .tab-button.active {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .tab-button::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .tab-button.active::after {
+            width: 80%;
+        }
+        
+        .tab-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .tab-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 32px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        
+        .section-subtitle {
+            color: #6b7280;
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .elegant-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 24px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .elegant-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .elegant-button svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .secondary-button {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            padding: 24px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .secondary-button:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateY(-1px);
+        }
+        
+        .secondary-button svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .text-input-area {
+            margin-bottom: 32px;
+        }
+        
+        .text-input-area.hidden {
+            display: none;
+        }
+        
+        .text-area {
+            width: 100%;
+            height: 160px;
+            padding: 24px;
+            border: 2px solid rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            resize: none;
+            color: #374151;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .text-area::placeholder {
+            color: #9ca3af;
+        }
+        
+        .text-area:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+        
+        .card-elegant {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        
+        .radio-input {
+            width: 16px;
+            height: 16px;
+            accent-color: #6366f1;
+        }
+        
+        .radio-label {
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .full-width-button {
+            width: 100%;
+            margin-bottom: 32px;
+        }
+        
+        .output-card {
+            min-height: 192px;
+        }
+        
+        .output-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .output-header svg {
+            width: 24px;
+            height: 24px;
+            color: #6366f1;
+        }
+        
+        .output-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .output-content {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .empty-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 0;
+            color: #9ca3af;
+            text-align: center;
+        }
+        
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            opacity: 0.5;
+        }
+        
+        .empty-state p {
+            font-size: 18px;
+        }
+        
+        .context-card {
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .context-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .context-info svg {
+            width: 20px;
+            height: 20px;
+            color: #6366f1;
+        }
+        
+        .context-label {
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .context-file {
+            color: #6366f1;
+            font-weight: 500;
+        }
+        
+        .chat-window {
+            height: 384px;
+            overflow-y: auto;
+            margin-bottom: 24px;
+        }
+        
+        .chat-message {
+            margin-bottom: 16px;
+            padding: 16px 20px;
+            border-radius: 20px;
+            max-width: 85%;
+            animation: slideIn 0.3s ease-out;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .user-message {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .ai-message {
+            background: rgba(102, 126, 234, 0.08);
+            color: #374151;
+            margin-right: auto;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .message-content {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+        }
+        
+        .message-content.reverse {
+            justify-content: flex-end;
+        }
+        
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .ai-avatar {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+        
+        .ai-avatar svg {
+            width: 16px;
+            height: 16px;
+            color: white;
+        }
+        
+        .user-avatar-small {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .message-info {
+            flex: 1;
+        }
+        
+        .message-info.right {
+            text-align: right;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .message-text {
+            opacity: 0.9;
+        }
+        
+        .chat-input-container {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 16px;
+            border: 2px solid rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            color: #374151;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .chat-input::placeholder {
+            color: #9ca3af;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+        
+        .send-button {
+            padding: 16px 32px;
+        }
+        
+        .send-button svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .code-editor {
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+        
+        .code-header {
+            background: #1e293b;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .code-dots {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .code-dot.red { background: #ef4444; }
+        .code-dot.yellow { background: #eab308; }
+        .code-dot.green { background: #22c55e; }
+        
+        .code-title {
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .code-textarea {
+            width: 100%;
+            height: 256px;
+            padding: 24px;
+            background: #1e293b;
+            color: #e2e8f0;
+            border: none;
+            resize: none;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .code-textarea:focus {
+            outline: none;
+        }
+        
+        .code-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .code-action-button {
+            padding: 16px 24px;
+            font-weight: 600;
+        }
+        
+        .code-action-button svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .loading-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 0;
+        }
+        
+        .loading-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #6366f1;
+        }
+        
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid transparent;
+            border-top: 2px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-weight: 500;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+        
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .notification-content svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #6b7280;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #9ca3af;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        .prose {
+            max-width: none;
+        }
+        
+        .prose p {
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        .bullet-list {
+            margin: 24px 0;
+        }
+        
+        .bullet-item {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .bullet-dot {
+            width: 8px;
+            height: 8px;
+            background: #6366f1;
+            border-radius: 50%;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(168, 85, 247, 0.1));
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .status-box {
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid;
+            margin-bottom: 16px;
+        }
+        
+        .status-box.success {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+            color: #166534;
+        }
+        
+        .status-box.info {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1e40af;
+        }
+        
+        .status-box.warning {
+            background: #fffbeb;
+            border-color: #fed7aa;
+            color: #92400e;
+        }
+        
+        .status-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .status-header svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .status-title {
+            font-weight: 600;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        
+        .feature-list {
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .feature-list li {
+            margin-bottom: 4px;
+        }
+        
+        .code-block {
+            background: #111827;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            color: #10b981;
+            font-size: 14px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        }
+
+        /* New styles for Code Generator */
+        .prompt-input-area {
+            margin-bottom: 32px;
+        }
+
+        .prompt-textarea {
+            width: 100%;
+            height: 120px;
+            padding: 20px;
+            border: 2px solid rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            resize: none;
+            color: #374151;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+        }
+
+        .prompt-textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        .prompt-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            background: rgba(102, 126, 234, 0.05);
+            padding: 8px;
+            border-radius: 12px;
+        }
+
+        .mode-button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: #6b7280;
+        }
+
+        .mode-button.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .mode-button:hover:not(.active) {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .language-selector {
+            margin-bottom: 24px;
+        }
+
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        .language-button {
+            padding: 12px 16px;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            color: #374151;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .language-button:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .language-button.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .complexity-selector {
+            margin-bottom: 24px;
+        }
+
+        .complexity-options {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .complexity-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .complexity-radio {
+            width: 16px;
+            height: 16px;
+            accent-color: #6366f1;
+        }
+
+        .complexity-label {
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .status-indicator {
+                display: none;
+            }
+            
+            .tab-nav {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                padding: 16px;
+                font-size: 16px;
+            }
+            
+            .tab-content {
+                padding: 24px 16px;
+            }
+            
+            .button-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chat-input-container {
+                flex-direction: column;
+            }
+            
+            .code-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .floating-circle-1,
+            .floating-circle-2 {
+                display: none;
+            }
+
+            .mode-selector {
+                flex-direction: column;
+            }
+
+            .language-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .complexity-options {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating background elements -->
+    <div class="floating-bg">
+        <div class="floating-circle-1"></div>
+        <div class="floating-circle-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header glass-effect">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="logo-text">Nexus AI</h1>
+                        <p class="logo-subtitle">Intelligent Assistant Platform</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span>Online</span>
+                    </div>
+                    <button class="user-button">
+                        <div class="user-avatar">JD</div>
+                        <span>John Doe</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content glass-effect">
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button onclick="switchTab('documents')" class="tab-button active">
+                    <div class="tab-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                        </svg>
+                        <span>Documents</span>
+                    </div>
+                </button>
+                <button onclick="switchTab('tutor')" class="tab-button">
+                    <div class="tab-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/>
+                        </svg>
+                        <span>AI Tutor</span>
+                    </div>
+                </button>
+                <button onclick="switchTab('code')" class="tab-button">
+                    <div class="tab-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z"/>
+                        </svg>
+                        <span>Code Generator</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Documents Tab -->
+            <div id="documents" class="tab-content active">
+                <div class="section-header">
+                    <h2 class="section-title">Document Intelligence</h2>
+                    <p class="section-subtitle">Upload documents or paste text for AI-powered analysis and summarization</p>
+                </div>
+
+                <div class="button-grid">
+                    <button onclick="document.getElementById('fileInput').click()" class="elegant-button">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5.5 13a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.977A4.5 4.5 0 1113.5 13H11V9.413l1.293 1.293a1 1 0 001.414-1.414l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.413V13H5.5z"/>
+                        </svg>
+                        <span>Upload Document</span>
+                    </button>
+                    <input type="file" id="fileInput" style="display: none;" accept=".txt,.pdf,.doc,.docx" onchange="handleFileUpload(event)">
+                    
+                    <button onclick="showTextInput()" class="secondary-button">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                        </svg>
+                        <span>Paste Text</span>
+                    </button>
+                </div>
+
+                <div id="textInputArea" class="text-input-area hidden">
+                    <textarea id="pastedText" placeholder="Paste your text content here for analysis..." class="text-area"></textarea>
+                </div>
+
+                <div class="card-elegant">
+                    <h3 class="card-title">Summary Configuration</h3>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="summaryStyle" value="short" checked class="radio-input">
+                            <span class="radio-label">Concise Summary</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="summaryStyle" value="detailed" class="radio-input">
+                            <span class="radio-label">Detailed Analysis</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="summaryStyle" value="bullets" class="radio-input">
+                            <span class="radio-label">Key Points</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="generateSummary()" class="elegant-button full-width-button">
+                    <svg fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a2 2 0 002 2h8a2 2 0 002-2V3a2 2 0 012 2v6h-3a2 2 0 00-2 2v3H6a2 2 0 01-2-2V5zm8 8a2 2 0 012-2h3l-3 3v-1z"/>
+                    </svg>
+                    <span>Generate AI Summary</span>
+                </button>
+
+                <div id="summaryOutput" class="card-elegant output-card">
+                    <div class="output-header">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                            <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a2 2 0 002 2h8a2 2 0 002-2V3a2 2 0 012 2v6h-3a2 2 0 00-2 2v3H6a2 2 0 01-2-2V5zm8 8a2 2 0 012-2h3l-3 3v-1z"/>
+                        </svg>
+                        <h3 class="output-title">AI Summary</h3>
+                    </div>
+                    <div id="summaryContent" class="output-content">
+                        <div class="empty-state">
+                            <div>
+                                <svg fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                                </svg>
+                                <p>Upload a document or paste text to begin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tutor Chat Tab -->
+            <div id="tutor" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">AI Learning Companion</h2>
+                    <p class="section-subtitle">Interactive tutoring based on your uploaded documents</p>
+                </div>
+
+                <div class="card-elegant context-card">
+                    <div class="context-info">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                        </svg>
+                        <span class="context-label">Document Context:</span>
+                        <span id="contextFile" class="context-file">No document loaded</span>
+                    </div>
+                </div>
+
+                <div id="chatWindow" class="card-elegant chat-window">
+                    <div class="chat-message ai-message">
+                        <div class="message-content">
+                            <div class="message-avatar ai-avatar">
+                                <svg fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/>
+                                </svg>
+                            </div>
+                            <div class="message-info">
+                                <div class="message-sender">AI Tutor</div>
+                                <div class="message-text">Welcome! I'm your AI learning companion. Upload a document in the Documents tab, and I'll help you understand and explore its content through interactive conversation.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Ask me anything about your document..." class="chat-input" onkeypress="handleChatKeypress(event)">
+                    <button onclick="sendChatMessage()" class="elegant-button send-button">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+                        </svg>
+                        <span>Send</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Code Generator Tab -->
+            <div id="code" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">AI Code Generator</h2>
+                    <p class="section-subtitle">Generate code from prompts or optimize existing code</p>
+                </div>
+
+                <!-- Mode Selector -->
+                <div class="mode-selector">
+                    <button onclick="switchMode('generate')" class="mode-button active" id="generateMode">
+                        <svg fill="currentColor" viewBox="0 0 20 20" style="width: 20px; height: 20px; margin-right: 8px;">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                        </svg>
+                        Generate Code
+                    </button>
+                    <button onclick="switchMode('optimize')" class="mode-button" id="optimizeMode">
+                        <svg fill="currentColor" viewBox="0 0 20 20" style="width: 20px; height: 20px; margin-right: 8px;">
+                            <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"/>
+                        </svg>
+                        Optimize Code
+                    </button>
+                </div>
+
+                <!-- Generate Mode Content -->
+                <div id="generateContent" class="mode-content">
+                    <!-- Prompt Input -->
+                    <div class="prompt-input-area">
+                        <textarea id="codePrompt" placeholder="Describe what you want to build... 
+
+Examples:
+• Create a React component for a user profile card
+• Build a Python function to sort a list of dictionaries
+• Generate a responsive CSS grid layout
+• Write a JavaScript function to validate email addresses" class="prompt-textarea"></textarea>
+                    </div>
+
+                    <!-- Language Selection -->
+                    <div class="card-elegant language-selector">
+                        <h3 class="card-title">Programming Language</h3>
+                        <div class="language-grid">
+                            <button onclick="selectLanguage('javascript')" class="language-button selected" id="lang-javascript">JavaScript</button>
+                            <button onclick="selectLanguage('python')" class="language-button" id="lang-python">Python</button>
+                            <button onclick="selectLanguage('react')" class="language-button" id="lang-react">React</button>
+                            <button onclick="selectLanguage('html')" class="language-button" id="lang-html">HTML/CSS</button>
+                            <button onclick="selectLanguage('java')" class="language-button" id="lang-java">Java</button>
+                            <button onclick="selectLanguage('cpp')" class="language-button" id="lang-cpp">C++</button>
+                            <button onclick="selectLanguage('sql')" class="language-button" id="lang-sql">SQL</button>
+                            <button onclick="selectLanguage('other')" class="language-button" id="lang-other">Other</button>
+                        </div>
+                    </div>
+
+                    <!-- Complexity Selection -->
+                    <div class="card-elegant complexity-selector">
+                        <h3 class="card-title">Code Complexity</h3>
+                        <div class="complexity-options">
+                            <label class="complexity-option">
+                                <input type="radio" name="complexity" value="simple" checked class="complexity-radio">
+                                <span class="complexity-label">Simple & Clean</span>
+                            </label>
+                            <label class="complexity-option">
+                                <input type="radio" name="complexity" value="intermediate" class="complexity-radio">
+                                <span class="complexity-label">Intermediate</span>
+                            </label>
+                            <label class="complexity-option">
+                                <input type="radio" name="complexity" value="advanced" class="complexity-radio">
+                                <span class="complexity-label">Advanced & Robust</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button onclick="generateCode()" class="elegant-button full-width-button">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                        </svg>
+                        <span>Generate Code</span>
+                    </button>
+                </div>
+
+                <!-- Optimize Mode Content -->
+                <div id="optimizeContent" class="mode-content" style="display: none;">
+                    <div class="code-editor">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-title">Code Editor</span>
+                        </div>
+                        <textarea id="codeInput" placeholder="// Paste your code here for optimization and analysis..." class="code-textarea">function calculateTotal(items) {
+    let total = 0;
+    for (let i = 0; i < items.length; i++) {
+        total += items[i].price * items[i].quantity;
+    }
+    return total;
+}</textarea>
+                    </div>
+
+                    <div class="code-actions">
+                        <button onclick="explainCode()" class="secondary-button code-action-button">
+                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/>
+                            </svg>
+                            <span>Explain</span>
+                        </button>
+                        <button onclick="optimizeCode()" class="elegant-button code-action-button">
+                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"/>
+                            </svg>
+                            <span>Optimize</span>
+                        </button>
+                        <button onclick="fixCode()" class="secondary-button code-action-button">
+                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                            </svg>
+                            <span>Debug</span>
+                        </button>
+                        <button onclick="refactorCode()" class="secondary-button code-action-button">
+                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"/>
+                            </svg>
+                            <span>Refactor</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Area -->
+                <div id="codeOutput" class="card-elegant output-card">
+                    <div class="output-header">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z"/>
+                        </svg>
+                        <h3 class="output-title">AI Generated Code</h3>
+                    </div>
+                    <div id="codeOutputContent" class="output-content">
+                        <div class="empty-state">
+                            <div>
+                                <svg fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z"/>
+                                </svg>
+                                <p>Enter a prompt to generate code or paste code to optimize</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let uploadedFileName = '';
+        let documentContent = '';
+        let currentMode = 'generate';
+        let selectedLanguage = 'javascript';
+
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab and activate button
+            document.getElementById(tabName).classList.add('active');
+            event.target.closest('.tab-button').classList.add('active');
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            // Update mode buttons
+            document.querySelectorAll('.mode-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(mode + 'Mode').classList.add('active');
+            
+            // Show/hide content
+            if (mode === 'generate') {
+                document.getElementById('generateContent').style.display = 'block';
+                document.getElementById('optimizeContent').style.display = 'none';
+                document.querySelector('#codeOutput .output-title').textContent = 'AI Generated Code';
+            } else {
+                document.getElementById('generateContent').style.display = 'none';
+                document.getElementById('optimizeContent').style.display = 'block';
+                document.querySelector('#codeOutput .output-title').textContent = 'Code Analysis & Optimization';
+            }
+        }
+
+        function selectLanguage(language) {
+            selectedLanguage = language;
+            
+            // Update language buttons
+            document.querySelectorAll('.language-button').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            document.getElementById('lang-' + language).classList.add('selected');
+        }
+
+        function generateCode() {
+            const prompt = document.getElementById('codePrompt').value.trim();
+            const complexity = document.querySelector('input[name="complexity"]:checked').value;
+            const output = document.getElementById('codeOutputContent');
+            
+            if (!prompt) {
+                showNotification('Please enter a description of what you want to build! 💡', 'error');
+                return;
+            }
+            
+            // Show loading state
+            output.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-content">
+                        <div class="spinner"></div>
+                        <span class="loading-text">Generating ${selectedLanguage} code...</span>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                let generatedCode = '';
+                let explanation = '';
+                
+                if (selectedLanguage === 'react') {
+                    generatedCode = `import React, { useState } from 'react';
+import './UserProfile.css';
+
+const UserProfile = ({ user }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  return (
+    <div className="user-profile-card">
+      <div className="profile-header">
+        <img 
+          src={user.avatar || '/default-avatar.png'} 
+          alt={user.name}
+          className="profile-avatar"
+        />
+        <div className="profile-info">
+          <h3 className="profile-name">{user.name}</h3>
+          <p className="profile-title">{user.title}</p>
+          <span className="profile-status">
+            {user.isOnline ? '🟢 Online' : '⚫ Offline'}
+          </span>
+        </div>
+      </div>
+      
+      <div className="profile-stats">
+        <div className="stat">
+          <span className="stat-number">{user.followers}</span>
+          <span className="stat-label">Followers</span>
+        </div>
+        <div className="stat">
+          <span className="stat-number">{user.following}</span>
+          <span className="stat-label">Following</span>
+        </div>
+        <div className="stat">
+          <span className="stat-number">{user.posts}</span>
+          <span className="stat-label">Posts</span>
+        </div>
+      </div>
+      
+      {isExpanded && (
+        <div className="profile-details">
+          <p className="profile-bio">{user.bio}</p>
+          <div className="profile-skills">
+            {user.skills?.map((skill, index) => (
+              <span key={index} className="skill-tag">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+      
+      <div className="profile-actions">
+        <button 
+          className="btn-expand"
+          onClick={() => setIsExpanded(!isExpanded)}
+        >
+          {isExpanded ? 'Show Less' : 'Show More'}
+        </button>
+        <button className="btn-follow">
+          {user.isFollowing ? 'Unfollow' : 'Follow'}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default UserProfile;`;
+                    explanation = 'Generated a complete React user profile card component with state management, conditional rendering, and modern React hooks.';
+                } else if (selectedLanguage === 'python') {
+                    generatedCode = `def sort_dictionaries(dict_list, key, reverse=False):
+    """
+    Sort a list of dictionaries by a specified key.
+    
+    Args:
+        dict_list (list): List of dictionaries to sort
+        key (str): Key to sort by
+        reverse (bool): Sort in descending order if True
+    
+    Returns:
+        list: Sorted list of dictionaries
+    """
+    try:
+        return sorted(dict_list, key=lambda x: x.get(key, 0), reverse=reverse)
+    except (TypeError, KeyError) as e:
+        print(f"Error sorting dictionaries: {e}")
+        return dict_list
+
+# Example usage
+users = [
+    {"name": "Alice", "age": 30, "score": 95},
+    {"name": "Bob", "age": 25, "score": 87},
+    {"name": "Charlie", "age": 35, "score": 92}
+]
+
+# Sort by age (ascending)
+sorted_by_age = sort_dictionaries(users, "age")
+print("Sorted by age:", sorted_by_age)
+
+# Sort by score (descending)
+sorted_by_score = sort_dictionaries(users, "score", reverse=True)
+print("Sorted by score:", sorted_by_score)`;
+                    explanation = 'Created a robust Python function to sort dictionaries with error handling and flexible parameters.';
+                } else {
+                    generatedCode = `// Email validation function with comprehensive checks
+function validateEmail(email) {
+    // Check if email is provided
+    if (!email || typeof email !== 'string') {
+        return {
+            isValid: false,
+            error: 'Email is required and must be a string'
+        };
+    }
+    
+    // Remove whitespace
+    email = email.trim();
+    
+    // Check basic format with regex
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;
+    
+    if (!emailRegex.test(email)) {
+        return {
+            isValid: false,
+            error: 'Invalid email format'
+        };
+    }
+    
+    // Additional checks
+    const [localPart, domain] = email.split('@');
+    
+    // Check local part length
+    if (localPart.length > 64) {
+        return {
+            isValid: false,
+            error: 'Local part too long (max 64 characters)'
+        };
+    }
+    
+    // Check domain length
+    if (domain.length > 253) {
+        return {
+            isValid: false,
+            error: 'Domain too long (max 253 characters)'
+        };
+    }
+    
+    return {
+        isValid: true,
+        email: email.toLowerCase(),
+        domain: domain.toLowerCase()
+    };
+}
+
+// Usage examples
+console.log(validateEmail('user@example.com'));
+console.log(validateEmail('invalid-email'));
+console.log(validateEmail(''));`;
+                    explanation = 'Generated a comprehensive email validation function with detailed error handling and multiple validation checks.';
+                }
+                
+                output.innerHTML = `
+                    <div style="margin-bottom: 24px;">
+                        <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(168, 85, 247, 0.1)); border: 1px solid rgba(102, 126, 234, 0.2); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+                            <h4 style="font-weight: 600; color: #667eea; margin-bottom: 12px;">Generated ${selectedLanguage.charAt(0).toUpperCase() + selectedLanguage.slice(1)} Code</h4>
+                            <div class="code-block">
+                                <pre>${generatedCode}</pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="status-box success">
+                        <div class="status-header">
+                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                            </svg>
+                            <h4 class="status-title">Code Generated Successfully</h4>
+                        </div>
+                        <p>${explanation}</p>
+                    </div>
+                `;
+                showNotification('Code generated successfully! 🚀', 'success');
+            }, 2000);
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                uploadedFileName = file.name;
+                document.getElementById('contextFile').textContent = uploadedFileName;
+                
+                // Simulate reading file content
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    documentContent = e.target.result;
+                };
+                reader.readAsText(file);
+                
+                // Show success message
+                showNotification('Document uploaded successfully! 📄', 'success');
+            }
+        }
+
+        function showTextInput() {
+            const textArea = document.getElementById('textInputArea');
+            textArea.classList.toggle('hidden');
+            if (!textArea.classList.contains('hidden')) {
+                document.getElementById('pastedText').focus();
+            }
+        }
+
+        function generateSummary() {
+            const pastedText = document.getElementById('pastedText').value;
+            const summaryStyle = document.querySelector('input[name="summaryStyle"]:checked').value;
+            
+            if (!documentContent && !pastedText) {
+                showNotification('Please upload a document or paste text first! 📝', 'error');
+                return;
+            }
+
+            const content = pastedText || documentContent || 'Sample document content';
+            const summaryContent = document.getElementById('summaryContent');
+            
+            // Simulate AI processing with elegant loading
+            summaryContent.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-content">
+                        <div class="spinner"></div>
+                        <span class="loading-text">AI is analyzing your content...</span>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                let summary = '';
+                if (summaryStyle === 'bullets') {
+                    summary = `
+                        <div class="bullet-list">
+                            <div class="bullet-item">
+                                <div class="bullet-dot"></div>
+                                <p><strong>Core Innovation:</strong> Advanced AI techniques revolutionizing document processing through multi-modal analysis</p>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-dot"></div>
+                                <p><strong>Key Argument:</strong> Integration of multiple AI models creates unprecedented accuracy in content understanding</p>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-dot"></div>
+                                <p><strong>Performance Metrics:</strong> Demonstrated 40% improvement in processing speed and 35% better accuracy</p>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-dot"></div>
+                                <p><strong>Future Impact:</strong> Hybrid AI approaches represent the next evolution in intelligent document analysis</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (summaryStyle === 'detailed') {
+                    summary = `
+                        <div class="prose">
+                            <p>
+                                This comprehensive document presents a groundbreaking analysis of modern artificial intelligence techniques specifically designed for advanced document processing. The research demonstrates how the strategic integration of multiple AI models creates a synergistic effect that significantly surpasses the capabilities of traditional single-model approaches.
+                            </p>
+                            <p>
+                                The author's central thesis argues that hybrid AI architectures, combining natural language processing, computer vision, and machine learning algorithms, achieve remarkable improvements in both accuracy and processing efficiency. The empirical evidence presented shows a 40% enhancement in processing speed alongside a 35% improvement in content understanding accuracy.
+                            </p>
+                            <p>
+                                The implications of this research extend far beyond academic interest, suggesting that these hybrid methodologies will fundamentally reshape how organizations approach document analysis, content extraction, and information management in the digital age.
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    summary = `
+                        <div class="highlight-box">
+                            <p style="font-size: 18px; line-height: 1.6; color: #1f2937; margin: 0;">
+                                The document explores cutting-edge AI techniques for document processing, demonstrating that hybrid approaches combining multiple AI models achieve superior performance with 40% faster processing and 35% better accuracy compared to traditional single-model systems.
+                            </p>
+                        </div>
+                    `;
+                }
+                summaryContent.innerHTML = summary;
+                showNotification('Summary generated successfully! ✨', 'success');
+            }, 2000);
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            if (!uploadedFileName) {
+                showNotification('Please upload a document first! 📄', 'error');
+                return;
+            }
+            
+            const chatWindow = document.getElementById('chatWindow');
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user-message';
+            userMsg.innerHTML = `
+                <div class="message-content reverse">
+                    <div class="message-info right">
+                        <div class="message-sender" style="color: white;">You</div>
+                        <div class="message-text" style="color: rgba(255, 255, 255, 0.9);">${message}</div>
+                    </div>
+                    <div class="message-avatar user-avatar-small">U</div>
+                </div>
+            `;
+            chatWindow.appendChild(userMsg);
+            
+            // Show typing indicator
+            const typingMsg = document.createElement('div');
+            typingMsg.className = 'chat-message ai-message';
+            typingMsg.innerHTML = `
+                <div class="message-content">
+                    <div class="message-avatar ai-avatar">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/>
+                        </svg>
+                    </div>
+                    <div class="message-info">
+                        <div class="message-sender">AI Tutor</div>
+                        <div class="typing-indicator">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            chatWindow.appendChild(typingMsg);
+            
+            // Simulate AI response
+            setTimeout(() => {
+                chatWindow.removeChild(typingMsg);
+                
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'chat-message ai-message';
+                
+                let response = '';
+                if (message.toLowerCase().includes('section 2')) {
+                    response = 'Section 2 presents a compelling argument about the transformative power of integrated AI systems. The author demonstrates how combining natural language processing with computer vision creates a more comprehensive understanding of document structure and content, leading to significantly improved extraction accuracy and contextual awareness.';
+                } else if (message.toLowerCase().includes('main') || message.toLowerCase().includes('argument')) {
+                    response = 'The document\'s central thesis revolves around the superiority of hybrid AI architectures in document processing. The author argues that by orchestrating multiple specialized AI models, we can achieve breakthrough performance that surpasses traditional approaches, with quantifiable improvements in both speed and accuracy metrics.';
+                } else if (message.toLowerCase().includes('performance') || message.toLowerCase().includes('results')) {
+                    response = 'The performance results are quite impressive! The research shows a 40% improvement in processing speed and 35% better accuracy compared to baseline systems. These metrics were validated across diverse document types including technical papers, legal documents, and business reports.';
+                } else {
+                    response = `Excellent question about "${uploadedFileName}"! Based on the document\'s content, I can provide detailed insights into the AI methodologies discussed. The research presents innovative approaches to document intelligence that combine multiple AI paradigms for superior performance. Would you like me to elaborate on any specific aspect?`;
+                }
+                
+                aiMsg.innerHTML = `
+                    <div class="message-content">
+                        <div class="message-avatar ai-avatar">
+                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/>
+                            </svg>
+                        </div>
+                        <div class="message-info">
+                            <div class="message-sender">AI Tutor</div>
+                            <div class="message-text">${response}</div>
+                        </div>
+                    </div>
+                `;
+                chatWindow.appendChild(aiMsg);
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }, 1500);
+            
+            input.value = '';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function explainCode() {
+            const code = document.getElementById('codeInput').value;
+            const output = document.getElementById('codeOutputContent');
+            
+            if (!code.trim()) {
+                showNotification('Please add some code first! 💻', 'error');
+                return;
+            }
+            
+            output.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-content">
+                        <div class="spinner"></div>
+                        <span class="loading-text">Analyzing code structure and functionality...</span>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                output.innerHTML = `
+                    <div style="margin-bottom: 16px;">
+                        <div class="status-box success">
+                            <div class="status-header">
+                                <svg fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                </svg>
+                                <h4 class="status-title">Function Analysis</h4>
+                            </div>
+                            <p>This JavaScript function calculates the total cost of items in a shopping cart by iterating through an array and multiplying price by quantity for each item.</p>
+                        </div>
+                    </div>
+                    <div class="bullet-list">
+                        <div class="bullet-item">
+                            <div style="width: 24px; height: 24px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+                                <span style="color: #2563eb; font-size: 12px; font-weight: 700;">1</span>
+                            </div>
+                            <div>
+                                <p style="font-weight: 500; color: #1f2937; margin: 0 0 4px 0;">Function Declaration</p>
+                                <p style="color: #6b7280; font-size: 14px; margin: 0;">Defines a function that accepts an array of item objects</p>
+                            </div>
+                        </div>
+                        <div class="bullet-item">
+                            <div style="width: 24px; height: 24px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+                                <span style="color: #2563eb; font-size: 12px; font-weight: 700;">2</span>
+                            </div>
+                            <div>
+                                <p style="font-weight: 500; color: #1f2937; margin: 0 0 4px 0;">Loop Iteration</p>
+                                <p style="color: #6b7280; font-size: 14px; margin: 0;">Uses a for loop to process each item in the array</p>
+                            </div>
+                        </div>
+                        <div class="bullet-item">
+                            <div style="width: 24px; height: 24px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+                                <span style="color: #2563eb; font-size: 12px; font-weight: 700;">3</span>
+                            </div>
+                            <div>
+                                <p style="font-weight: 500; color: #1f2937; margin: 0 0 4px 0;">Calculation Logic</p>
+                                <p style="color: #6b7280; font-size: 14px; margin: 0;">Multiplies price by quantity and adds to running total</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                showNotification('Code analysis complete! 🔍', 'success');
+            }, 1500);
+        }
+
+        function optimizeCode() {
+            const code = document.getElementById('codeInput').value;
+            const output = document.getElementById('codeOutputContent');
+            
+            output.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-content">
+                        <div class="spinner"></div>
+                        <span class="loading-text">Optimizing code for better performance...</span>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                output.innerHTML = `
+                    <div style="margin-bottom: 24px;">
+                        <div style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1)); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 12px; padding: 16px;">
+                            <h4 style="font-weight: 600; color: #7c3aed; margin-bottom: 12px;">Optimized Version</h4>
+                            <div class="code-block">
+                                <pre>// Modern ES6+ optimized version with error handling
+const calculateTotal = (items = []) => {
+    // Input validation
+    if (!Array.isArray(items)) {
+        throw new Error('Items must be an array');
+    }
+    
+    // Use reduce for functional approach - more efficient and readable
+    return items.reduce((total, item) => {
+        // Validate item structure
+        if (!item || typeof item !== 'object') {
+            console.warn('Invalid item found:', item);
+            return total;
+        }
+        
+        const price = Number(item.price) || 0;
+        const quantity = Number(item.quantity) || 0;
+        
+        return total + (price * quantity);
+    }, 0);
+};
+
+// Alternative with destructuring for even cleaner code
+const calculateTotalAdvanced = (items = []) => 
+    items.reduce((total, { price = 0, quantity = 0 } = {}) => 
+        total + (Number(price) * Number(quantity)), 0);</pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="status-box success">
+                            <h5 class="status-title" style="margin-bottom: 8px;">Performance Benefits</h5>
+                            <ul class="feature-list">
+                                <li>Functional programming approach</li>
+                                <li>Better memory efficiency</li>
+                                <li>Immutable operations</li>
+                                <li>Modern ES6+ syntax</li>
+                            </ul>
+                        </div>
+                        <div class="status-box info">
+                            <h5 class="status-title" style="margin-bottom: 8px;">Enhanced Features</h5>
+                            <ul class="feature-list">
+                                <li>Input validation & error handling</li>
+                                <li>Default parameter values</li>
+                                <li>Type coercion safety</li>
+                                <li>Destructuring assignment</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                showNotification('Code optimization complete! 🚀', 'success');
+            }, 2000);
+        }
+
+        function fixCode() {
+            const code = document.getElementById('codeInput').value;
+            const output = document.getElementById('codeOutputContent');
+            
+            output.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-content">
+                        <div class="spinner"></div>
+                        <span class="loading-text">Scanning for issues and potential improvements...</span>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                output.innerHTML = `
+                    <div style="margin-bottom: 16px;">
+                        <div class="status-box success">
+                            <div class="status-header">
+                                <svg fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                </svg>
+                                <h4 class="status-title">Code Health: Good</h4>
+                            </div>
+                            <p>Your code is functionally correct with no syntax errors detected. Here are some suggestions for improvement:</p>
+                        </div>
+                    </div>
+                    <div class="status-box warning">
+                        <h4 class="status-title" style="margin-bottom: 8px;">Potential Improvements</h4>
+                        <ul style="margin: 0; padding-left: 20px; font-size: 14px;">
+                            <li style="margin-bottom: 4px;">Add input validation to handle edge cases</li>
+                            <li style="margin-bottom: 4px;">Consider using more modern array methods like reduce()</li>
+                            <li style="margin-bottom: 4px;">Add error handling for missing properties</li>
+                            <li style="margin-bottom: 4px;">Include JSDoc comments for better documentation</li>
+                        </ul>
+                    </div>
+                `;
+                showNotification('Code analysis complete - suggestions provided! ✅', 'success');
+            }, 1800);
+        }
+
+        function refactorCode() {
+            const code = document.getElementById('codeInput').value;
+            const output = document.getElementById('codeOutputContent');
+            
+            output.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-content">
+                        <div class="spinner"></div>
+                        <span class="loading-text">Refactoring code for better maintainability...</span>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                output.innerHTML = `
+                    <div style="margin-bottom: 24px;">
+                        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 12px; padding: 16px;">
+                            <h4 style="font-weight: 600; color: #10b981; margin-bottom: 12px;">Refactored Code</h4>
+                            <div class="code-block">
+                                <pre>/**
+ * Shopping cart utility functions
+ */
+class ShoppingCart {
+    /**
+     * Calculate total cost of items in cart
+     * @param {Array<Object>} items - Array of cart items
+     * @returns {number} Total cost
+     */
+    static calculateTotal(items) {
+        return this.validateAndCalculate(items);
+    }
+    
+    /**
+     * Validate items and calculate total with error handling
+     * @private
+     */
+    static validateAndCalculate(items) {
+        if (!Array.isArray(items)) {
+            throw new TypeError('Items must be an array');
+        }
+        
+        return items
+            .filter(this.isValidItem)
+            .reduce(this.sumItemCost, 0);
+    }
+    
+    /**
+     * Check if item has required properties
+     * @private
+     */
+    static isValidItem(item) {
+        return item && 
+               typeof item === 'object' && 
+               'price' in item && 
+               'quantity' in item;
+    }
+    
+    /**
+     * Calculate cost for a single item
+     * @private
+     */
+    static sumItemCost(total, item) {
+        const price = Number(item.price) || 0;
+        const quantity = Number(item.quantity) || 0;
+        return total + (price * quantity);
+    }
+}
+
+// Usage
+const cartItems = [
+    { price: 10.99, quantity: 2 },
+    { price: 5.50, quantity: 1 }
+];
+
+const total = ShoppingCart.calculateTotal(cartItems);
+console.log(\`Total: $\${total.toFixed(2)}\`);</pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="status-box info">
+                        <h4 class="status-title" style="margin-bottom: 8px;">Refactoring Benefits</h4>
+                        <div class="feature-grid">
+                            <ul class="feature-list">
+                                <li>Object-oriented design</li>
+                                <li>Single responsibility principle</li>
+                                <li>Comprehensive documentation</li>
+                            </ul>
+                            <ul class="feature-list">
+                                <li>Better error handling</li>
+                                <li>Modular architecture</li>
+                                <li>Easier testing & maintenance</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                showNotification('Code refactoring complete! ✨', 'success');
+            }, 2200);
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <svg fill="currentColor" viewBox="0 0 20 20">
+                        ${type === 'success' 
+                            ? '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>'
+                            : '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/>'
+                        }
+                    </svg>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        // Initialize with smooth entrance animation
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease-in-out';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972ed25d2678ea87',t:'MTc1NTgyODUwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
