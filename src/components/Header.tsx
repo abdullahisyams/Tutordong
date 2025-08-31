@@ -12,7 +12,7 @@ const Header = ({ userName }: HeaderProps) => (
           </svg>
         </div>
         <div>
-          <h1 className="logo-text">Nexus AI</h1>
+          <h1 className="logo-text">TutorDong AI</h1>
           <p className="logo-subtitle">Intelligent Assistant Platform</p>
         </div>
       </div>
